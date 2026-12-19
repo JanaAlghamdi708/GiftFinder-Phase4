@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /testers/{owner}/events/{id} {
+      function own() { return request.auth != null && request.auth.uid == owner; }
+      allow read: if own();
+      allow create: if own()
+        && request.resource.data.keys().hasOnly(['kind','run','at','created'])
+        && request.resource.data.kind in ['start','finder','results','product','hesitation','error','focus','contrast','end']
+        && request.resource.data.run is string
+        && request.resource.data.run.matches('[a-f0-9-]{36}')
+        && request.resource.data.at is int
+        && request.resource.data.created == request.time;
+    }
+  }
+}

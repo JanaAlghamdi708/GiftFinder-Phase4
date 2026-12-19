@@ -1,0 +1,20 @@
+.ux,.testbar{font:16px/1.45 system-ui;color:#412647;background:#fff6f9;text-align:left}
+.ux{padding:clamp(16px,4vw,48px);flex:1}
+.ux header,.ux footer,.event,.testbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ux header b{font-size:21px;color:#95365c}
+.ux header span{font-size:14px;color:#20534d}
+.ux h1{font:bold clamp(26px,4vw,40px)/1.2 system-ui;margin:26px 0 6px;color:#38203b}
+.ux p{font-size:15px;margin:6px 0 16px;color:#684d65}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metrics div,.ux section{border:1px solid #efd5e2;background:white;border-radius:16px;padding:16px;font-size:15px}
+.metrics strong{display:block;font-size:30px;color:#78336c}
+.ux section{margin:16px 0}
+.ux h2{font-size:19px;margin:0 0 8px}
+.event{border-top:1px solid #f6ebef;padding:6px 0}
+.ux footer p{flex:1 1 300px;margin:0;font-size:14px}
+.ux button,.testbar button{border:0;border-radius:24px;padding:13px 20px;background:#84305c;color:white;cursor:pointer;font-weight:bold}
+.ux button:disabled,.testbar button:disabled{background:#786773;cursor:wait}
+.ux a,.testbar a{color:#78336c;text-decoration:underline;font-size:14px}
+.testbar{padding:8px 12px;font-size:14px;justify-content:center}
+@media(max-width:650px){.metrics{grid-template-columns:repeat(2,1fr)}.metrics div{padding:10px}.testbar{gap:6px}}
+.testbar{padding-top:62px}
