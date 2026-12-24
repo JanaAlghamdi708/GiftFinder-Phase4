@@ -1,3 +1,4 @@
+import ShopBackup from './ShopBackup';
 import { track } from './monitor';
 
 // src/App.tsx
@@ -701,6 +702,8 @@ export default function App() {
 
         <div hidden={overlayOpen || tab !== 'saved'}>
           <SavedCartPage
+            backup={<ShopBackup cart={cart} favorites={favorites} orders={orders}
+              restore={(items, ids) => { setCart(items); setFavorites(ids); }} />}
             userName={user.fullName}
             userEmail={user.email}
             section={savedSection}

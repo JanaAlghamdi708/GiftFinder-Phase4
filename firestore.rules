@@ -1,6 +1,21 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    match /shoppers/{owner} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == owner;
+      }
+      allow get: if isOwner();
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['cart','favorites','orders','updatedAt'])
+        && request.resource.data.cart is list
+        && request.resource.data.cart.size() <= 100
+        && request.resource.data.favorites is list
+        && request.resource.data.favorites.size() <= 100
+        && request.resource.data.orders is list
+        && request.resource.data.orders.size() <= 20
+        && request.resource.data.updatedAt == request.time;
+    }
     match /testers/{owner}/events/{id} {
       function own() { return request.auth != null && request.auth.uid == owner; }
       allow read: if own();

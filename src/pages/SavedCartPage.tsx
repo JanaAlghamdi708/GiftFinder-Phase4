@@ -16,6 +16,7 @@ import type { CartItem } from '../utils/cart';
 export type SavedCartSection = 'cart' | 'saved';
 
 export interface SavedCartPageProps {
+  backup: import("react").ReactNode;
   userName: string;
   userEmail: string;
   section: SavedCartSection;
@@ -45,6 +46,7 @@ function findGift(giftId: string): Gift | undefined {
 }
 
 export default function SavedCartPage({
+  backup,
   userName,
   userEmail,
   section,
@@ -95,6 +97,7 @@ export default function SavedCartPage({
           </button>
         </div>
 
+        {backup}
         <div role="group" aria-label="Show" style={styles.segmented}>
           {tabs.map((tab) => {
             const active = section === tab.id;

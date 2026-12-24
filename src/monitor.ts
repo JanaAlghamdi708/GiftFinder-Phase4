@@ -1,7 +1,7 @@
 import { initializeApp } from 'firebase/app'
 import { getAuth, signInAnonymously } from 'firebase/auth'
 import { getFirestore, collection, addDoc, serverTimestamp, query, orderBy, limit, onSnapshot } from 'firebase/firestore'
-const app=initializeApp({
+export const app=initializeApp({
   apiKey:"AIzaSyAEvgwTi0rjCOlW8GJs416qmoLnbu_O2jw",
   authDomain:"gift-finder-cdc62.firebaseapp.com",
   projectId:"gift-finder-cdc62",
